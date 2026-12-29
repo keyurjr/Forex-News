@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -8,7 +10,7 @@ plugins {
 // Optional release signing. Copy keystore.properties.example to keystore.properties
 // (gitignored) and fill in your keystore. Release builds are then signed automatically.
 val keystorePropsPath = rootProject.file("keystore.properties")
-val keystoreProps = java.util.Properties().apply {
+val keystoreProps = Properties().apply {
     if (keystorePropsPath.exists()) keystorePropsPath.inputStream().use { load(it) }
 }
 
