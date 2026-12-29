@@ -60,6 +60,8 @@ Paste **any** URL and it is normalised into a feed:
 
 ## Build
 
+Current version: **1.0.1** (versionCode 2).
+
 Requires Android Studio (Hedgehog or newer) with the Android SDK.
 
 1. Open the `Forex-News` folder in Android Studio.
@@ -68,6 +70,36 @@ Requires Android Studio (Hedgehog or newer) with the Android SDK.
 
 No annotation processors or codegen — plain Kotlin, Compose, OkHttp, Jsoup, Coil,
 DataStore and WorkManager.
+
+### GitHub Actions (automatic APKs)
+
+`.github/workflows/build.yml` builds the debug APK on every push to `main`, uploads it
+as a workflow artifact, and **attaches it to the GitHub Release** whenever you publish
+one — so the in-app updater always has a fresh build to offer. No local build needed.
+
+To additionally publish a **signed release** APK, set these repository secrets
+(Settings → Secrets and variables → Actions):
+
+| Secret | Value |
+| --- | --- |
+| `KEYSTORE_BASE64` | `base64 -w0 forexnews.jks` |
+| `KEYSTORE_PASSWORD` | keystore password |
+| `KEY_ALIAS` | key alias |
+| `KEY_PASSWORD` | key password |
+
+### Signing a release locally
+
+Copy `keystore.properties.example` to `keystore.properties` (gitignored), fill in
+your keystore, then:
+
+```bash
+./gradlew :app:assembleRelease
+# → app/build/outputs/apk/release/app-release.apk
+```
+
+> Note: the APKs attached by CI are debug-signed, matching the shipped v1.0.0 build.
+> A locally signed release uses a different signature, so it cannot be installed over
+> a debug build without uninstalling first.
 
 ---
 
@@ -92,9 +124,13 @@ DataStore and WorkManager.
 
 ## In-app updates
 
-Set your GitHub `owner/repo` in **Settings → About**, then tap **Check for updates**.
-The app compares the latest GitHub Release tag with its own version and opens the
-release page when a newer build is available.
+The app defaults to `keyurjr/Forex-News`. Open **Settings → About** and tap
+**Check for updates**; it compares the latest GitHub Release tag with its own
+version and opens the release page when a newer build is available. You can point it
+at any `owner/repo` there.
+
+Publishing a release is enough to produce the APK — the GitHub Actions workflow builds
+and attaches it automatically.
 
 ---
 

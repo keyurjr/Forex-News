@@ -12,4 +12,7 @@ local.properties
 *.apk
 *.aab
 *.keystore
+*.jks
+keystore.properties
+.kotlin/
 !debug.keystore
