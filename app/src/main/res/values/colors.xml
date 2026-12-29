@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ff_background">#0E1116</color>
+    <color name="ff_surface">#161B22</color>
+    <color name="ff_red">#FF5252</color>
+    <color name="ff_orange">#FF9800</color>
+    <color name="ff_yellow">#FFD600</color>
+    <color name="ff_gray">#9E9E9E</color>
+    <color name="ic_launcher_background">#0E1116</color>
+</resources>
