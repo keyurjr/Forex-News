@@ -48,7 +48,7 @@ class ContentStore(private val context: Context) {
         }
 
     private suspend fun readLong(name: String): Long = withContext(Dispatchers.IO) {
-        runCatching { File(dir, "$name.txt").readText().toLongOrNull() }.getOrDefault(0L)
+        runCatching { File(dir, "$name.txt").readText().toLongOrNull() }.getOrNull() ?: 0L
     }
 
     private suspend fun writeLong(name: String, value: Long) = withContext(Dispatchers.IO) {

@@ -39,7 +39,7 @@ class ForexNewsApp : Application(), Application.ActivityLifecycleCallbacks {
         if (currentActivity === activity) currentActivity = null
     }
 
-    override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle) = Unit
+    override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
     override fun onActivityStarted(activity: Activity) = Unit
     override fun onActivityStopped(activity: Activity) = Unit
     override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
