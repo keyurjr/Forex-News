@@ -16,8 +16,7 @@ android {
         versionCode = 1
         versionName = "1.0.0"
 
-        // Change this to your GitHub "owner/repo" once the repo is created.
-        buildConfigField("String", "GITHUB_REPO", "\"your-github-username/Forex-News\"")
+        buildConfigField("String", "GITHUB_REPO", "\"keyurjr/Forex-News\"")
         buildConfigField("String", "APP_VERSION", "\"1.0.0\"")
     }
 
