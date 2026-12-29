@@ -97,9 +97,11 @@ your keystore, then:
 # → app/build/outputs/apk/release/app-release.apk
 ```
 
-> Note: the APKs attached by CI are debug-signed, matching the shipped v1.0.0 build.
-> A locally signed release uses a different signature, so it cannot be installed over
-> a debug build without uninstalling first.
+> Signing note: Android only updates an app in place when the application ID and
+> signing certificate match. CI debug APKs are intended for a fresh install or testing;
+> if they were built with a different debug key, uninstall the previous build first.
+> For reliable updates, sign every build with the same release keystore (the CI secrets
+> above), and use that same keystore for locally signed builds.
 
 ---
 
