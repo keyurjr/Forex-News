@@ -113,8 +113,9 @@ class BootReceiver : BroadcastReceiver() {
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
+                // Re-arm from the cached calendar immediately; the safety-net worker
+                // performs the network refresh (goAsync() has a short time budget).
                 NotificationWorker.enqueue(context)
-                runCatching { ServiceLocator.calendar.refresh() }
                 runCatching { ServiceLocator.scheduler.rescheduleAll() }
             } catch (_: Throwable) {
             } finally {

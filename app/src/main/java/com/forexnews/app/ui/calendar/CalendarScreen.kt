@@ -203,15 +203,16 @@ fun CalendarScreen() {
                         subtitle = "Pull down to refresh the economic calendar."
                     )
                 } else {
-                LazyColumn(
-                    state = listState,
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = 24.dp)
-                ) {
-                    items(flat, key = { it.key }) { item ->
-                        when (item) {
-                            is Item.Header -> DayHeader(item.day, item.count, zone)
-                            is Item.EventRow -> EventRow(item.event, zone) { selectedEvent = item.event }
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(bottom = 24.dp)
+                    ) {
+                        items(flat, key = { it.key }) { item ->
+                            when (item) {
+                                is Item.Header -> DayHeader(item.day, item.count, zone)
+                                is Item.EventRow -> EventRow(item.event, zone) { selectedEvent = item.event }
+                            }
                         }
                     }
                 }

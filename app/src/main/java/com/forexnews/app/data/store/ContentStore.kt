@@ -7,7 +7,9 @@ import com.forexnews.app.domain.FeedItem
 import com.forexnews.app.domain.NewsItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.serializer
 import java.io.File
 
 /**
@@ -27,13 +29,21 @@ class ContentStore(private val context: Context) {
         withContext(Dispatchers.IO) {
             runCatching {
                 val f = File(dir, "$name.json")
-                if (f.exists()) json.decodeFromString<List<T>>(f.readText()) else emptyList()
+                if (f.exists()) {
+                    val serializer = ListSerializer(serializer<T>())
+                    json.decodeFromString(serializer, f.readText())
+                } else {
+                    emptyList()
+                }
             }.getOrDefault(emptyList())
         }
 
     private suspend inline fun <reified T> writeList(name: String, value: List<T>) =
         withContext(Dispatchers.IO) {
-            runCatching { File(dir, "$name.json").writeText(json.encodeToString(value)) }
+            runCatching {
+                val serializer = ListSerializer(serializer<T>())
+                File(dir, "$name.json").writeText(json.encodeToString(serializer, value))
+            }
             Unit
         }
 
